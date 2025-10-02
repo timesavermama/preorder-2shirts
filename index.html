@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>T-Shirt Pre-Order Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+    h1 { text-align: center; }
+    form { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 15px; }
+    label { font-weight: bold; display: block; margin-bottom: 5px; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 5px; }
+    .sizes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .preview { margin-top: 10px; max-height: 150px; }
+    button { background: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .totals { font-weight: bold; margin-top: 15px; }
+    hr { margin: 30px 0; }
+  </style>
+</head>
+<body>
+  <h1>T-Shirt Pre-Order Form</h1>
+  <form id="orderForm">
+
+    <!-- SHIRT #1 -->
+    <h2>Shirt #1</h2>
+    <div class="form-group">
+      <label for="shirtImage1">Upload T-Shirt Image</label>
+      <input type="file" id="shirtImage1" accept="image/*" onchange="previewImage(event,'preview1')">
+      <img id="preview1" class="preview" />
+    </div>
+    <div class="form-group">
+      <label for="desc1">Shirt Description:</label>
+      <textarea id="desc1" rows="3"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="price1">Base Price per Shirt ($):</label>
+      <input type="number" id="price1" value="20" min="0" step="0.01" required>
+    </div>
+    <div class="form-group">
+      <label>Enter Quantities by Size:</label>
+      <div class="sizes-grid">
+        <div><label>Youth S <input type="number" min="0" value="0" id="YS1"></label></div>
+        <div><label>Youth M <input type="number" min="0" value="0" id="YM1"></label></div>
+        <div><label>Youth L <input type="number" min="0" value="0" id="YL1"></label></div>
+        <div><label>Youth XL <input type="number" min="0" value="0" id="YXL1"></label></div>
+        <div><label>Adult XS <input type="number" min="0" value="0" id="AXS1"></label></div>
+        <div><label>Adult S <input type="number" min="0" value="0" id="AS1"></label></div>
+        <div><label>Adult M <input type="number" min="0" value="0" id="AM1"></label></div>
+        <div><label>Adult L <input type="number" min="0" value="0" id="AL1"></label></div>
+        <div><label>Adult XL <input type="number" min="0" value="0" id="AXL1"></label></div>
+        <div><label>Adult 2XL (+$2) <input type="number" min="0" value="0" id="A2XL1"></label></div>
+        <div><label>Adult 3XL (+$3) <input type="number" min="0" value="0" id="A3XL1"></label></div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- SHIRT #2 -->
+    <h2>Shirt #2</h2>
+    <div class="form-group">
+      <label for="shirtImage2">Upload T-Shirt Image</label>
+      <input type="file" id="shirtImage2" accept="image/*" onchange="previewImage(event,'preview2')">
+      <img id="preview2" class="preview" />
+    </div>
+    <div class="form-group">
+      <label for="desc2">Shirt Description:</label>
+      <textarea id="desc2" rows="3"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="price2">Base Price per Shirt ($):</label>
+      <input type="number" id="price2" value="20" min="0" step="0.01" required>
+    </div>
+    <div class="form-group">
+      <label>Enter Quantities by Size:</label>
+      <div class="sizes-grid">
+        <div><label>Youth S <input type="number" min="0" value="0" id="YS2"></label></div>
+        <div><label>Youth M <input type="number" min="0" value="0" id="YM2"></label></div>
+        <div><label>Youth L <input type="number" min="0" value="0" id="YL2"></label></div>
+        <div><label>Youth XL <input type="number" min="0" value="0" id="YXL2"></label></div>
+        <div><label>Adult XS <input type="number" min="0" value="0" id="AXS2"></label></div>
+        <div><label>Adult S <input type="number" min="0" value="0" id="AS2"></label></div>
+        <div><label>Adult M <input type="number" min="0" value="0" id="AM2"></label></div>
+        <div><label>Adult L <input type="number" min="0" value="0" id="AL2"></label></div>
+        <div><label>Adult XL <input type="number" min="0" value="0" id="AXL2"></label></div>
+        <div><label>Adult 2XL (+$2) <input type="number" min="0" value="0" id="A2XL2"></label></div>
+        <div><label>Adult 3XL (+$3) <input type="number" min="0" value="0" id="A3XL2"></label></div>
+      </div>
+    </div>
+
+    <!-- Totals -->
+    <div class="form-group totals">
+      Total Shirts: <span id="totalShirts">0</span><br>
+      Total Amount Due: $<span id="totalAmount">0.00</span>
+    </div>
+
+    <!-- Customer Info -->
+    <div class="form-group">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Your Email:</label>
+      <input type="email" id="email" required>
+    </div>
+
+    <!-- Additional Notes -->
+    <div class="form-group">
+      <label for="notes">Additional Notes:</label>
+      <textarea id="notes" rows="4"></textarea>
+    </div>
+
+    <button type="submit">Submit Order</button>
+  </form>
+
+  <script>
+    function previewImage(event, previewId) {
+      const reader = new FileReader();
+      reader.onload = () => { document.getElementById(previewId).src = reader.result; }
+      reader.readAsDataURL(event.target.files[0]);
+    }
+
+    const form = document.getElementById("orderForm");
+    const totalShirtsEl = document.getElementById("totalShirts");
+    const totalAmountEl = document.getElementById("totalAmount");
+
+    function calculateTotals() {
+      let totalShirts = 0;
+      let totalAmount = 0;
+
+      for (let i=1;i<=2;i++) {
+        const price = Number(document.getElementById("price"+i).value);
+        const sizes = ["YS","YM","YL","YXL","AXS","AS","AM","AL","AXL"];
+        sizes.forEach(s=>{
+          totalShirts += Number(document.getElementById(s+i).value);
+          totalAmount += Number(document.getElementById(s+i).value) * price;
+        });
+        totalShirts += Number(document.getElementById("A2XL"+i).value);
+        totalAmount += Number(document.getElementById("A2XL"+i).value) * (price+2);
+        totalShirts += Number(document.getElementById("A3XL"+i).value);
+        totalAmount += Number(document.getElementById("A3XL"+i).value) * (price+3);
+      }
+      totalShirtsEl.textContent = totalShirts;
+      totalAmountEl.textContent = totalAmount.toFixed(2);
+    }
+
+    document.querySelectorAll("input[type='number']").forEach(input=>input.addEventListener("input", calculateTotals));
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      calculateTotals();
+      const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        notes: document.getElementById("notes").value,
+        totalShirts: totalShirtsEl.textContent,
+        totalAmount: totalAmountEl.textContent,
+        shirt1: {
+          desc: document.getElementById("desc1").value,
+          price: document.getElementById("price1").value,
+          sizes: {
+            YS: document.getElementById("YS1").value,
+            YM: document.getElementById("YM1").value,
+            YL: document.getElementById("YL1").value,
+            YXL: document.getElementById("YXL1").value,
+            AXS: document.getElementById("AXS1").value,
+            AS: document.getElementById("AS1").value,
+            AM: document.getElementById("AM1").value,
+            AL: document.getElementById("AL1").value,
+            AXL: document.getElementById("AXL1").value,
+            A2XL: document.getElementById("A2XL1").value,
+            A3XL: document.getElementById("A3XL1").value,
+          }
+        },
+        shirt2: {
+          desc: document.getElementById("desc2").value,
+          price: document.getElementById("price2").value,
+          sizes: {
+            YS: document.getElementById("YS2").value,
+            YM: document.getElementById("YM2").value,
+            YL: document.getElementById("YL2").value,
+            YXL: document.getElementById("YXL2").value,
+            AXS: document.getElementById("AXS2").value,
+            AS: document.getElementById("AS2").value,
+            AM: document.getElementById("AM2").value,
+            AL: document.getElementById("AL2").value,
+            AXL: document.getElementById("AXL2").value,
+            A2XL: document.getElementById("A2XL2").value,
+            A3XL: document.getElementById("A3XL2").value,
+          }
+        }
+      };
+
+      fetch("YOUR_GOOGLE_APPS_SCRIPT_URL", {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" }
+      }).then(res => alert("Order submitted! A copy has been emailed to you."))
+        .catch(err => alert("Error submitting order: " + err));
+    });
+  </script>
+</body>
+</html>
